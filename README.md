@@ -57,6 +57,8 @@ The project descriptions use John's supplied experience. The form-code reduction
 
 The resume's credential level and exact PHP/Drupal versions remain unconfirmed. The degree is described without assuming a bachelor's credential. AWS is scoped to frontend integration. Employment dates and contact/profile links should be kept synchronized with the resume.
 
+The November 24 content refresh uses `John-Dinh-Resume-2026.pdf`, selected from 35 resume PDFs, plus John's confirmed framework, AI-workflow, and role-preference clarifications. [Content reference and factual boundaries](docs/content-reference.md) documents the source, exact download hash, and limits. Job-specific optimized variants and private comparison notes are not included in this repository.
+
 ## Design and writing review
 
 The November 11 revision uses a role-first introduction, compact project entries, literal section headings, and restrained typography. [Design references, editorial criteria, and measured results](docs/portfolio-review.md) explain the decisions. Run `npm run review` to regenerate layout and copy measurements in `.qa/content-review.json`. These checks do not measure recruiting outcomes or certify accessibility.

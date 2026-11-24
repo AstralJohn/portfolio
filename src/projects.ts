@@ -21,18 +21,18 @@ export const projects: Record<ProjectId, Project> = {
     category: 'The Institutes · Internal software',
     role: 'Full stack developer · Omni development lead',
     summary:
-      'Led development of admin tools for customer-success teams to manage student access, billing, and product configuration. Built a JavaScript form framework to standardize development.',
+      'Led development of a React and Node.js/Express admin platform for customer-success teams. Built a full-stack JavaScript framework for forms and their backend behavior.',
     context:
-      'Omni is a React and Express application used by customer-success teams at The Institutes. It supports student and course access, billing, outreach, and product configuration. New forms originally required changes across eight to ten files.',
+      'Omni supports customer outreach, billing, student and course access, and product configuration. New forms originally required changes across eight to ten files. The initial team was me, a junior developer, and a database specialist.',
     contributions: [
       'Led development of Omni’s admin tools and form architecture.',
-      'Created a JavaScript framework that reduced each new form’s implementation to two files.',
-      'Established development patterns that enabled junior developers to contribute to the application.',
-      'Used the framework’s structure to support AI-assisted form development.'
+      'Designed a full-stack JavaScript framework connecting React components with their associated backend behavior.',
+      'Used GitHub Copilot agents to research reusable patterns, built the framework with AI assistance, and generated features following its syntax.',
+      'Established consistent development patterns that helped the team onboard six additional developers.'
     ],
     result:
       'Reduced new-form implementation from 8–10 files to two, with approximately 80% less required code.',
-    tags: ['React', 'Node.js / Express', 'JavaScript']
+    tags: ['React', 'Node.js / Express', 'JavaScript framework', 'GitHub Copilot']
   },
   zen: {
     id: 'zen',

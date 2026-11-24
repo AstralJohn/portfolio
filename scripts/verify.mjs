@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
@@ -53,6 +54,49 @@ try {
   )
 
   const resume = await context.request.get(`${baseOrigin}/resume/John-Dinh-Resume.pdf`)
+  verify(
+    (await page.locator('.hero-description').innerText()).includes(
+      'reusable full-stack frameworks'
+    ),
+    'The introduction must explain reusable full-stack framework experience'
+  )
+  const skills = await page.locator('.skills-list').innerText()
+  for (const skill of ['Storybook', 'Algolia', 'AWS (frontend integration)']) {
+    verify(skills.includes(skill), `Skills must include the confirmed scope: ${skill}`)
+  }
+  const availability = await page.locator('.hero-availability').innerText()
+  verify(
+    availability.includes('Remote') &&
+      availability.includes('hybrid') &&
+      availability.includes('US relocation'),
+    'Availability must reflect remote/hybrid roles and openness to US relocation'
+  )
+  const contactText = await page.locator('.contact-section > p').innerText()
+  verify(
+    contactText.includes('relocation within the US') && !contactText.includes('near West Chester'),
+    'Contact availability must match the nationwide preference'
+  )
+  const institutes = page.locator('.experience-list li').filter({
+    has: page.getByRole('heading', { name: 'The Institutes', exact: true })
+  })
+  verify(
+    (await institutes.locator('.experience-role').innerText()) === 'Full Stack React Developer',
+    'Preserve the documented historical title'
+  )
+  verify(
+    (await institutes.locator('.experience-description').innerText()).includes('Algolia search'),
+    'Experience must include the distinct React/Drupal search integration'
+  )
+  verify(
+    (resume.headers()['content-type'] || '').includes('application/pdf'),
+    'Resume must be served with the PDF content type'
+  )
+  verify(
+    createHash('sha256')
+      .update(await resume.body())
+      .digest('hex') === '4180e1be4699339ee538818a162e8b455b524a3e8f8f73c2e56cba92762c1647',
+    'Resume bytes must match the reviewed general 2026 reference'
+  )
   verify(resume.ok(), 'Resume must be available')
   verify(
     (await resume.body()).subarray(0, 5).toString() === '%PDF-',
@@ -125,6 +169,22 @@ try {
       await dialog.getByRole('heading', { name: title, exact: true }).isVisible(),
       `${title} heading must be visible`
     )
+    if (title === 'Omni at The Institutes') {
+      const copy = await dialog.innerText()
+      for (const phrase of [
+        'full-stack JavaScript framework',
+        'GitHub Copilot agents',
+        'generated features following its syntax',
+        'six additional developers',
+        'approximately 80% less required code'
+      ]) {
+        verify(copy.includes(phrase), `Omni must preserve the supported detail: ${phrase}`)
+      }
+      verify(
+        !/80% (faster|quicker)|SOC 2 certified|AWS infrastructure/i.test(copy),
+        'Omni must not turn code reduction into speed or imply unsupported cloud/compliance ownership'
+      )
+    }
     verify(
       (await dialog.evaluate((element) => element.scrollTop)) === 0,
       'Project must open at the beginning'

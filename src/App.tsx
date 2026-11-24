@@ -308,7 +308,7 @@ function Projects({ openProject }: { openProject: (id: ProjectId) => void }) {
         <article className="project-row" data-project="omni">
           <div className="project-meta">
             <span>The Institutes</span>
-            <span>2022 — Present</span>
+            <span>2022–Present</span>
             <span className="project-visibility">Internal application</span>
           </div>
           <div className="project-copy">
@@ -409,21 +409,21 @@ const experience = [
   {
     company: 'The Institutes',
     role: 'Full Stack React Developer',
-    dates: 'Feb 2022 — Present',
+    dates: 'Feb 2022–Present',
     description:
-      'Led Omni development, built a reusable form framework, and developed reporting and automation tools. Rebuilt iMIS-to-StarChapter data synchronization and supported state-specific products on the production website.'
+      'Led Omni development and built a reusable full-stack framework. Rebuilt iMIS-to-StarChapter synchronization, integrated Algolia search with React and Drupal, and developed reporting and state-specific website features.'
   },
   {
     company: 'XDA-Developers',
     role: 'Lead React Developer',
-    dates: '2020 — 2021',
+    dates: '2020–2021',
     description:
       'Built React and GraphQL analytics for advertising and sponsorship performance. Developed a website for the Huawei partnership.'
   },
   {
     company: 'Pocketnow',
     role: 'Full Stack Developer',
-    dates: '2019 — 2020',
+    dates: '2019–2020',
     description:
       'Developed WordPress plugins and reusable content tools. Automated deployments with Fabric and Docker, and designed the website homepage.'
   }
@@ -460,10 +460,11 @@ function Experience() {
 
 function Skills() {
   const skills = [
-    ['Frontend', 'React, TypeScript, JavaScript, Redux, HTML, CSS / SCSS'],
+    ['Frontend', 'React, TypeScript, JavaScript, Redux, Storybook, HTML, CSS / SCSS'],
     ['Backend & APIs', 'Node.js, Express, Python, PHP, REST, GraphQL, Keycloak'],
     ['Databases & CMS', 'MySQL, PostgreSQL, Drupal, WordPress, Twig, Composer, Drush'],
     ['Testing & delivery', 'Jest, Playwright, Git, CI/CD, Docker, Kubernetes, Linux, Bash'],
+    ['Search & cloud integration', 'Algolia, AWS (frontend integration)'],
     ['AI development tools', 'Claude Code, GitHub Copilot, ChatGPT']
   ]
   return (
@@ -511,7 +512,10 @@ function Contact() {
       <div className="section-heading">
         <h2 id="contact-heading">Contact</h2>
       </div>
-      <p>Open to senior full stack and frontend roles, remotely or hybrid near West Chester, PA.</p>
+      <p>
+        Open to senior full stack and frontend roles, remote or hybrid, with relocation within the
+        US.
+      </p>
       <div className="contact-email-row">
         <a className="contact-email" href={`mailto:${email}`}>
           {email}
@@ -568,9 +572,9 @@ export default function App() {
               <p className="hero-role">Senior Full Stack Engineer</p>
             </div>
             <p className="hero-description">
-              I develop React and TypeScript applications, Node.js services, and PHP/Drupal
-              websites. My work includes internal admin tools, reporting, customer-data
-              integrations, and production websites.
+              I build React and TypeScript applications, Node.js services, and PHP/Drupal websites.
+              My work spans internal platforms, reusable full-stack frameworks, reporting, and API
+              integrations.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={resume} download="John-Dinh-Resume.pdf">
@@ -580,7 +584,7 @@ export default function App() {
                 Email John <Icon name="external" />
               </a>
             </div>
-            <p className="hero-availability">Remote roles · Hybrid near West Chester, PA</p>
+            <p className="hero-availability">Remote or hybrid · Open to US relocation</p>
           </div>
           <figure className="portrait">
             <img
