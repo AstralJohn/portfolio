@@ -56,8 +56,7 @@ try {
         height: element.getBoundingClientRect().height
       })),
       heroHeight: hero.height,
-      firstProjectTop: document.querySelector('[data-project="omni"] h3').getBoundingClientRect()
-        .top,
+      firstProjectTop: document.querySelector('[data-project] h3').getBoundingClientRect().top,
       pageHeight: document.documentElement.scrollHeight,
       text: document.querySelector('main').innerText
     }
@@ -90,7 +89,7 @@ try {
   ]
   const flattened = measure.text.toLowerCase().replace(/\s+/g, ' ')
   const report = {
-    date: '2026-11-11',
+    date: new Date().toISOString().slice(0, 10),
     scope:
       'Local homepage at 1440×1000, plus reflow at eight viewport widths. These are editorial and layout checks, not a hiring-success score or a complete WCAG audit.',
     content: {

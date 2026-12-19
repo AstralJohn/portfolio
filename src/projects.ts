@@ -1,4 +1,4 @@
-export type ProjectId = 'omni' | 'zen' | 'xda'
+export type ProjectId = 'prelicensing' | 'omni' | 'zen' | 'xda'
 
 export interface Project {
   id: ProjectId
@@ -15,24 +15,42 @@ export interface Project {
 }
 
 export const projects: Record<ProjectId, Project> = {
+  prelicensing: {
+    id: 'prelicensing',
+    title: 'State-specific prelicensing education',
+    category: 'The Institutes · Production Drupal site',
+    role: 'Full Stack React Developer',
+    summary:
+      'Launched state-specific prelicensing products on the production Drupal site. The responsive React and TypeScript interface helps learners find course packages and licensing requirements for their state.',
+    context:
+      'Course availability and licensing requirements vary by state. The workflow lets learners choose a state and see the options and requirements that apply to them.',
+    contributions: [
+      'Launched new state-specific products on the production Drupal site.',
+      'The React and TypeScript workflow uses APIs to retrieve course packages and licensing requirements.',
+      'The interface shows when packages are loading or unavailable and reports when licensing requirements cannot be loaded.'
+    ],
+    result:
+      'Learners can browse the packages and licensing requirements for their state on desktop or mobile.',
+    tags: ['React', 'TypeScript', 'Drupal', 'API integration']
+  },
   omni: {
     id: 'omni',
     title: 'Omni at The Institutes',
     category: 'The Institutes · Internal software',
     role: 'Full stack developer · Omni development lead',
     summary:
-      'Led development of admin tools for customer-success teams to manage student access, billing, and product configuration. Built a JavaScript form framework to standardize development.',
+      'Led the move of legacy Oracle-based workflows into a React and Node.js/Express admin platform for billing, student access, customer outreach, and product setup.',
     context:
-      'Omni is a React and Express application used by customer-success teams at The Institutes. It supports student and course access, billing, outreach, and product configuration. New forms originally required changes across eight to ten files.',
+      'Omni brought administrative workflows into one place. New forms originally required changes across eight to ten files.',
     contributions: [
       'Led development of Omni’s admin tools and form architecture.',
-      'Created a JavaScript framework that reduced each new form’s implementation to two files.',
-      'Established development patterns that enabled junior developers to contribute to the application.',
-      'Used the framework’s structure to support AI-assisted form development.'
+      'Designed a full-stack JavaScript framework connecting React components with their associated backend behavior.',
+      'Used GitHub Copilot agents to research reusable patterns, built the framework with AI assistance, and generated features following its syntax.',
+      'Standardized how developers added new forms to Omni.'
     ],
     result:
-      'Reduced new-form implementation from 8–10 files to two, with approximately 80% less required code.',
-    tags: ['React', 'Node.js / Express', 'JavaScript']
+      'The framework helped the team onboard six additional developers. Adding a new form went from 8–10 files to two.',
+    tags: ['React', 'Node.js / Express', 'JavaScript framework', 'GitHub Copilot']
   },
   zen: {
     id: 'zen',
@@ -61,7 +79,7 @@ export const projects: Record<ProjectId, Project> = {
     category: 'XDA-Developers · Publishing',
     role: 'Lead React Developer · 2020–2021',
     summary:
-      'Built an internal analytics application in React and GraphQL for advertising and sponsored-product commissions. Developed the Huawei partnership subdomain.',
+      'Built an internal React and GraphQL analytics app that brought ad performance and sponsored-product commissions together so the team could identify its most profitable partners.',
     context:
       'XDA-Developers needed reporting on advertising and sponsorship performance, along with a dedicated website for its Huawei partnership.',
     contributions: [

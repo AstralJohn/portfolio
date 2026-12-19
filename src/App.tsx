@@ -248,7 +248,7 @@ function ProjectDialog({ id, onClose }: { id: ProjectId | null; onClose: () => v
               <p>{project.context}</p>
             </section>
             <section>
-              <h3>My responsibilities</h3>
+              <h3>{id === 'prelicensing' ? 'Launch and workflow' : 'My responsibilities'}</h3>
               <ul>
                 {project.contributions.map((item) => (
                   <li key={item}>{item}</li>
@@ -305,10 +305,25 @@ function Projects({ openProject }: { openProject: (id: ProjectId) => void }) {
         <p>Selected professional and client work.</p>
       </div>
       <div className="project-list">
+        <article className="project-row" data-project="prelicensing">
+          <div className="project-meta">
+            <span>The Institutes</span>
+            <span className="project-visibility">Customer-facing product</span>
+          </div>
+          <div className="project-copy">
+            <h3>{projects.prelicensing.title}</h3>
+            <p className="project-role">{projects.prelicensing.role}</p>
+            <p className="project-summary">{projects.prelicensing.summary}</p>
+            <TechnologyList items={projects.prelicensing.tags} />
+            <button className="text-link" type="button" onClick={() => openProject('prelicensing')}>
+              Prelicensing project details <Icon name="arrow" />
+            </button>
+          </div>
+        </article>
         <article className="project-row" data-project="omni">
           <div className="project-meta">
             <span>The Institutes</span>
-            <span>2022 — Present</span>
+            <span>2022–2026</span>
             <span className="project-visibility">Internal application</span>
           </div>
           <div className="project-copy">
@@ -409,23 +424,29 @@ const experience = [
   {
     company: 'The Institutes',
     role: 'Full Stack React Developer',
-    dates: 'Feb 2022 — Present',
+    dates: 'Feb 2022–Nov 2026',
     description:
-      'Led Omni development, built a reusable form framework, and developed reporting and automation tools. Rebuilt iMIS-to-StarChapter data synchronization and supported state-specific products on the production website.'
+      'Launched state-specific prelicensing products and shipped Algolia search with filters, pagination, and a no-results state on the production Drupal site. Led the Omni migration, built its form framework, and contributed to accessibility compliance for educational products.'
   },
   {
     company: 'XDA-Developers',
     role: 'Lead React Developer',
-    dates: '2020 — 2021',
+    dates: 'Nov 2020–Nov 2021',
     description:
-      'Built React and GraphQL analytics for advertising and sponsorship performance. Developed a website for the Huawei partnership.'
+      'Built a React and GraphQL analytics app that combined ad performance and sponsored-product commissions to help the team compare partner profitability.'
   },
   {
     company: 'Pocketnow',
     role: 'Full Stack Developer',
-    dates: '2019 — 2020',
+    dates: 'Jan 2019–Dec 2020',
     description:
-      'Developed WordPress plugins and reusable content tools. Automated deployments with Fabric and Docker, and designed the website homepage.'
+      'Built reusable UI components and WordPress plugins so business users could update site content. Designed the homepage in Adobe XD.'
+  },
+  {
+    company: 'Client Projects via Upwork',
+    role: 'Freelance Developer',
+    dates: 'Nov 2017–Jan 2019',
+    description: 'Designed, built, and maintained websites and applications for clients.'
   }
 ]
 
@@ -460,11 +481,12 @@ function Experience() {
 
 function Skills() {
   const skills = [
-    ['Frontend', 'React, TypeScript, JavaScript, Redux, HTML, CSS / SCSS'],
-    ['Backend & APIs', 'Node.js, Express, Python, PHP, REST, GraphQL, Keycloak'],
+    ['Frontend', 'React, TypeScript, JavaScript, Redux, Storybook, HTML, CSS / SCSS'],
+    ['APIs & search', 'REST APIs, GraphQL, Algolia, Node.js, Express'],
+    ['Testing & design', 'Jest, Playwright, Adobe XD'],
     ['Databases & CMS', 'MySQL, PostgreSQL, Drupal, WordPress, Twig, Composer, Drush'],
-    ['Testing & delivery', 'Jest, Playwright, Git, CI/CD, Docker, Kubernetes, Linux, Bash'],
-    ['AI development tools', 'Claude Code, GitHub Copilot, ChatGPT']
+    ['Backend & delivery', 'Python, PHP, Git, CI/CD, Docker, Linux'],
+    ['Cloud integration', 'AWS (frontend integration)']
   ]
   return (
     <section id="about" className="content-section container" aria-labelledby="skills-heading">
@@ -511,7 +533,10 @@ function Contact() {
       <div className="section-heading">
         <h2 id="contact-heading">Contact</h2>
       </div>
-      <p>Open to senior full stack and frontend roles, remotely or hybrid near West Chester, PA.</p>
+      <p>
+        Open to senior full stack and frontend roles, remote or hybrid, with relocation within the
+        US.
+      </p>
       <div className="contact-email-row">
         <a className="contact-email" href={`mailto:${email}`}>
           {email}
@@ -565,12 +590,12 @@ export default function App() {
           <div className="hero-main">
             <div className="hero-identity">
               <h1 id="name-heading">John Dinh</h1>
-              <p className="hero-role">Senior Full Stack Engineer</p>
+              <p className="hero-role">Frontend Engineer</p>
             </div>
             <p className="hero-description">
-              I develop React and TypeScript applications, Node.js services, and PHP/Drupal
-              websites. My work includes internal admin tools, reporting, customer-data
-              integrations, and production websites.
+              I build React and TypeScript interfaces for customer-facing products and internal
+              tools. My work includes state-specific education products, search, analytics, and
+              reusable components backed by APIs.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={resume} download="John-Dinh-Resume.pdf">
@@ -580,7 +605,7 @@ export default function App() {
                 Email John <Icon name="external" />
               </a>
             </div>
-            <p className="hero-availability">Remote roles · Hybrid near West Chester, PA</p>
+            <p className="hero-availability">Remote or hybrid · Open to US relocation</p>
           </div>
           <figure className="portrait">
             <img

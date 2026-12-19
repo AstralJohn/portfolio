@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
@@ -53,6 +54,62 @@ try {
   )
 
   const resume = await context.request.get(`${baseOrigin}/resume/John-Dinh-Resume.pdf`)
+  verify(
+    (await page.title()) === 'John Dinh | Frontend Engineer',
+    'Title must match the positioning'
+  )
+  verify(
+    (await page.locator('.hero-description').innerText()).includes(
+      'React and TypeScript interfaces'
+    ),
+    'The introduction must lead with frontend experience'
+  )
+  const skills = await page.locator('.skills-list').innerText()
+  for (const skill of ['Storybook', 'Algolia', 'AWS (frontend integration)']) {
+    verify(skills.includes(skill), `Skills must include the confirmed scope: ${skill}`)
+  }
+  const availability = await page.locator('.hero-availability').innerText()
+  verify(
+    availability.includes('Remote') &&
+      availability.includes('hybrid') &&
+      availability.includes('US relocation'),
+    'Availability must reflect remote/hybrid roles and openness to US relocation'
+  )
+  const contactText = await page.locator('.contact-section > p').innerText()
+  verify(
+    contactText.includes('relocation within the US') && !contactText.includes('near West Chester'),
+    'Contact availability must match the nationwide preference'
+  )
+  const institutes = page.locator('.experience-list li').filter({
+    has: page.getByRole('heading', { name: 'The Institutes', exact: true })
+  })
+  verify(
+    (await institutes.locator('.experience-role').innerText()) === 'Full Stack React Developer',
+    'Preserve the documented historical title'
+  )
+  verify(
+    (await institutes.locator('.experience-date').innerText()) === 'Feb 2022–Nov 2026',
+    'The Institutes dates must match the updated resume'
+  )
+  const institutesCopy = await institutes.locator('.experience-description').innerText()
+  for (const phrase of [
+    'prelicensing',
+    'Algolia search',
+    'no-results state',
+    'accessibility compliance'
+  ]) {
+    verify(institutesCopy.includes(phrase), `The Institutes experience must cover: ${phrase}`)
+  }
+  verify(
+    (resume.headers()['content-type'] || '').includes('application/pdf'),
+    'Resume must be served with the PDF content type'
+  )
+  verify(
+    createHash('sha256')
+      .update(await resume.body())
+      .digest('hex') === '9e250060f4f171c33bf6b67bf24345025b16d2f42b851652257dfd928301da42',
+    'Resume bytes must match the reviewed public PDF'
+  )
   verify(resume.ok(), 'Resume must be available')
   verify(
     (await resume.body()).subarray(0, 5).toString() === '%PDF-',
@@ -106,13 +163,18 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
-  const firstProject = await page.locator('[data-project="omni"] h3').boundingBox()
+  verify(
+    (await page.locator('[data-project]').first().getAttribute('data-project')) === 'prelicensing',
+    'Prelicensing must lead the project list'
+  )
+  const firstProject = await page.locator('[data-project="prelicensing"] h3').boundingBox()
   verify(
     firstProject.y + firstProject.height <= 1000,
     'First project heading must appear in the first desktop viewport'
   )
   await page.screenshot({ path: '.qa/desktop.png', fullPage: true })
   for (const [buttonName, title] of [
+    ['Prelicensing project details', 'State-specific prelicensing education'],
     ['Omni project details', 'Omni at The Institutes'],
     ['View Zen Nail & Head Spa project', 'Zen Nail & Head Spa'],
     ['View XDA-Developers project', 'XDA-Developers']
@@ -125,6 +187,34 @@ try {
       await dialog.getByRole('heading', { name: title, exact: true }).isVisible(),
       `${title} heading must be visible`
     )
+    if (title === 'Omni at The Institutes') {
+      const copy = await dialog.innerText()
+      for (const phrase of [
+        'full-stack JavaScript framework',
+        'GitHub Copilot agents',
+        'generated features following its syntax',
+        'six additional developers',
+        '8–10 files to two'
+      ]) {
+        verify(copy.includes(phrase), `Omni must preserve the supported detail: ${phrase}`)
+      }
+      verify(
+        !/80%|SOC 2 certified|AWS infrastructure/i.test(copy),
+        'Omni must not use the estimated percentage or imply unsupported cloud/compliance ownership'
+      )
+    }
+    if (title === 'State-specific prelicensing education') {
+      const copy = await dialog.innerText()
+      for (const phrase of [
+        'React and TypeScript',
+        'APIs',
+        'loading or unavailable',
+        'cannot be loaded'
+      ]) {
+        verify(copy.includes(phrase), `Prelicensing must show the shipped workflow: ${phrase}`)
+      }
+      await page.screenshot({ path: '.qa/prelicensing-dialog.png' })
+    }
     verify(
       (await dialog.evaluate((element) => element.scrollTop)) === 0,
       'Project must open at the beginning'

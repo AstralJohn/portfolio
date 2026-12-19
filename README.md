@@ -1,6 +1,6 @@
 # John Dinh portfolio
 
-A recruiter-focused portfolio for senior full stack and frontend opportunities. Built with React, TypeScript, and Vite, with a responsive layout, accessible project dialogs, and a downloadable resume.
+A portfolio for frontend and frontend-leaning full stack opportunities. Built with React, TypeScript, and Vite, with a responsive layout, accessible project dialogs, and a downloadable resume.
 
 ## Local development
 
@@ -47,15 +47,17 @@ npx prettier --check src scripts index.html vite.config.ts package.json tsconfig
 - `public/images/xda-archive.jpg`: archived publication image retained from the original portfolio; it is labeled as archival in the project details.
 - `public/fonts/`: locally hosted Manrope variable font and its SIL Open Font License.
 
-The selected work is Omni at The Institutes, Zen Nail & Head Spa, and XDA-Developers. The previous experiment/project grid is retired. Pocketnow remains in the professional experience section.
+Selected work includes state-specific prelicensing education and Omni at The Institutes, Zen Nail & Head Spa, and XDA-Developers. Pocketnow and Upwork client projects appear in the experience section.
 
 Omni is described through its purpose, responsibilities, and reported form-framework result. No employer source code or customer data is included. Contact uses email links and a copy control; there is no placeholder form or dependency on the old contact API.
 
 ## Content accuracy
 
-The project descriptions use John's supplied experience. The form-code reduction is approximate. Zen's end-to-end contribution was confirmed by John; its underlying implementation stack is not guessed. XDA's contributions refer to his 2020–2021 work, not the site's current design.
+The project descriptions use John's supplied experience. Prelicensing describes the production launch and the behavior of the shipped interface, not individual ownership of every state or test. Omni describes scoped workflow migration and the reported onboarding result, not a system-wide replacement or a delivery-speed estimate. Zen's end-to-end contribution was confirmed by John; its underlying implementation stack is not guessed. XDA's contributions refer to his 2020–2021 work, not the site's current design.
 
-The resume's credential level and exact PHP/Drupal versions remain unconfirmed. The degree is described without assuming a bachelor's credential. AWS is scoped to frontend integration. Employment dates and contact/profile links should be kept synchronized with the resume.
+AWS is scoped to frontend integration. Employment dates and contact/profile links should be kept synchronized with the public resume.
+
+The current resume download is a general frontend/full stack PDF. The browser suite pins its exact bytes. Job-specific variants and private source material are not included. [Content reference and factual boundaries](docs/content-reference.md) records the earlier November refresh and its review notes.
 
 ## Design and writing review
 
