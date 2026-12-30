@@ -455,6 +455,10 @@ img {
   line-height: 1.75;
   margin-top: 12px;
   max-width: 68ch;
+  padding-inline-start: 1.25em;
+}
+.experience-description > li + li {
+  margin-top: 6px;
 }
 .skills-list {
   padding-top: 18px;

@@ -1,6 +1,6 @@
 # John Dinh portfolio
 
-A portfolio for frontend and frontend-leaning full stack opportunities. Built with React, TypeScript, and Vite, with a responsive layout, accessible project dialogs, and a downloadable resume.
+A portfolio for full-stack and frontend software engineering roles. Built with React, TypeScript, and Vite, with a responsive layout, accessible project dialogs, and a downloadable resume.
 
 ## Local development
 
@@ -55,9 +55,9 @@ Omni is described through its purpose, responsibilities, and reported form-frame
 
 The project descriptions use John's supplied experience. Prelicensing describes the production launch and the behavior of the shipped interface, not individual ownership of every state or test. Omni describes scoped workflow migration and the reported onboarding result, not a system-wide replacement or a delivery-speed estimate. Zen's end-to-end contribution was confirmed by John; its underlying implementation stack is not guessed. XDA's contributions refer to his 2020–2021 work, not the site's current design.
 
-AWS is scoped to frontend integration. Employment dates and contact/profile links should be kept synchronized with the public resume.
+The experience section reflects the reviewed resume. At The Institutes, Java and Spring Boot experience is scoped to maintaining Spring Boot and migrating functionality from a legacy Java/Spring Boot API to Node.js/Express REST. AWS experience includes implementing Lambda functions and integrating them into backend workflows.
 
-The current resume download is a general frontend/full stack PDF. The browser suite pins its exact bytes. Job-specific variants and private source material are not included. [Content reference and factual boundaries](docs/content-reference.md) records the earlier November refresh and its review notes.
+The resume download is an exact copy of the reviewed full-stack PDF. The browser suite pins its exact bytes. Other variants and private source material are not included. See the [content reference and factual boundaries](docs/content-reference.md) for details.
 
 ## Design and writing review
 
