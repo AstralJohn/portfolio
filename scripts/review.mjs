@@ -25,7 +25,7 @@ try {
   const measure = await page.evaluate(() => {
     const narrative = [
       ...document.querySelectorAll(
-        '.hero-description, .project-copy .project-summary, .project-outcome, .experience-description, .contact-section > p'
+        '.hero-description, .project-copy .project-summary, .project-outcome, .experience-description > li, .contact-section > p'
       )
     ]
     const controls = [...document.querySelectorAll('a, button')].filter((element) => {

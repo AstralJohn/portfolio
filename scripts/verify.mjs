@@ -55,17 +55,33 @@ try {
 
   const resume = await context.request.get(`${baseOrigin}/resume/John-Dinh-Resume.pdf`)
   verify(
-    (await page.title()) === 'John Dinh | Frontend Engineer',
+    (await page.title()) === 'John Dinh | Full-stack Software Engineer',
     'Title must match the positioning'
   )
-  verify(
-    (await page.locator('.hero-description').innerText()).includes(
-      'React and TypeScript interfaces'
-    ),
-    'The introduction must lead with frontend experience'
+  const introduction = await page.locator('.hero-description').innerText()
+  for (const phrase of [
+    'nine years',
+    'React, TypeScript, Node.js',
+    'maintained Spring Boot',
+    'from a legacy Java/Spring Boot API to a Node.js/Express REST API'
+  ]) {
+    verify(introduction.includes(phrase), `The introduction must cover: ${phrase}`)
+  }
+  const skills = (await page.locator('.skills-list dd').allTextContents()).flatMap((group) =>
+    group.split(', ')
   )
-  const skills = await page.locator('.skills-list').innerText()
-  for (const skill of ['Storybook', 'Algolia', 'AWS (frontend integration)']) {
+  for (const skill of [
+    'Java',
+    'Spring Boot',
+    'NestJS',
+    'Prisma',
+    'Vite',
+    'MUI',
+    'React Query',
+    'Storybook',
+    'Algolia',
+    'AWS Lambda'
+  ]) {
     verify(skills.includes(skill), `Skills must include the confirmed scope: ${skill}`)
   }
   const availability = await page.locator('.hero-availability').innerText()
@@ -80,25 +96,66 @@ try {
     contactText.includes('relocation within the US') && !contactText.includes('near West Chester'),
     'Contact availability must match the nationwide preference'
   )
-  const institutes = page.locator('.experience-list li').filter({
-    has: page.getByRole('heading', { name: 'The Institutes', exact: true })
-  })
-  verify(
-    (await institutes.locator('.experience-role').innerText()) === 'Full Stack React Developer',
-    'Preserve the documented historical title'
-  )
-  verify(
-    (await institutes.locator('.experience-date').innerText()) === 'Feb 2022–Nov 2026',
-    'The Institutes dates must match the updated resume'
-  )
-  const institutesCopy = await institutes.locator('.experience-description').innerText()
-  for (const phrase of [
-    'prelicensing',
-    'Algolia search',
-    'no-results state',
-    'accessibility compliance'
+  const jobs = page.locator('.experience-list > li')
+  verify((await jobs.count()) === 4, 'All four roles must be present')
+  for (const [company, role, dates, highlights] of [
+    [
+      'The Institutes',
+      'Full Stack React Developer',
+      'Feb 2022–Nov 2026',
+      [
+        'replaced Oracle-based workflows',
+        'from a legacy Java/Spring Boot API to a Node.js/Express REST API',
+        'internal publishing workflow for state-specific course packages',
+        'Implemented AWS Lambda functions',
+        'assisted with SOC 2 security audit preparation',
+        'MUI, React Query, Storybook and Playwright',
+        'reusable full-stack JavaScript framework for Omni forms'
+      ]
+    ],
+    [
+      'XDA-Developers',
+      'Lead React Developer',
+      'Nov 2020–Nov 2021',
+      [
+        'ad performance and sponsored-product commissions',
+        'responsive subdomains',
+        'Jest',
+        'executive stakeholders'
+      ]
+    ],
+    [
+      'Pocketnow',
+      'Full Stack Developer',
+      'Jan 2019–Dec 2020',
+      [
+        'Fabric and Docker',
+        'Translated Adobe XD designs',
+        'real-time data fetching',
+        'Linux server environments and NGINX'
+      ]
+    ],
+    [
+      'Client Projects via Upwork',
+      'Freelance Developer',
+      'Nov 2017–Jan 2019',
+      [
+        'Built and maintained websites for freelance clients',
+        'Docker environments for WordPress development'
+      ]
+    ]
   ]) {
-    verify(institutesCopy.includes(phrase), `The Institutes experience must cover: ${phrase}`)
+    const job = jobs.filter({ has: page.getByRole('heading', { name: company, exact: true }) })
+    verify((await job.locator('.experience-role').innerText()) === role, `${company}: keep title`)
+    verify((await job.locator('.experience-date').innerText()) === dates, `${company}: keep dates`)
+    const bullets = await job.locator('.experience-description > li').allTextContents()
+    verify(bullets.length === highlights.length, `${company}: include all resume bullets`)
+    for (const [index, phrase] of highlights.entries()) {
+      verify(
+        bullets[index].toLowerCase().includes(phrase.toLowerCase()),
+        `${company}: bullet ${index + 1} must cover ${phrase}`
+      )
+    }
   }
   verify(
     (resume.headers()['content-type'] || '').includes('application/pdf'),
@@ -107,7 +164,7 @@ try {
   verify(
     createHash('sha256')
       .update(await resume.body())
-      .digest('hex') === '9e250060f4f171c33bf6b67bf24345025b16d2f42b851652257dfd928301da42',
+      .digest('hex') === '533502418e0a90b18688a992f41a1078f183e99c03bb07a3481cb0c67881cfa0',
     'Resume bytes must match the reviewed public PDF'
   )
   verify(resume.ok(), 'Resume must be available')
@@ -137,10 +194,24 @@ try {
       .locator('.contact-email')
       .evaluate((element) => ({ client: element.clientWidth, scroll: element.scrollWidth }))
     verify(contact.scroll <= contact.client + 1, `Email must fit at ${width}px`)
+    const experienceFits = await jobs.evaluateAll((rows) =>
+      rows.every((row, index) => {
+        const bounds = row.getBoundingClientRect()
+        const list = row.querySelector('.experience-description')
+        const nextTop = rows[index + 1]?.getBoundingClientRect().top ?? Infinity
+        return (
+          list.scrollWidth <= list.clientWidth + 1 &&
+          list.scrollHeight <= list.clientHeight + 1 &&
+          list.getBoundingClientRect().bottom <= bounds.bottom &&
+          bounds.bottom <= nextTop
+        )
+      })
+    )
+    verify(experienceFits, `Experience bullets must fit without overlap at ${width}px`)
     const typographyAndControls = await page.evaluate(() => ({
       narrativeSizes: [
         ...document.querySelectorAll(
-          '.hero-description, .project-copy .project-summary, .project-outcome, .experience-description, .contact-section > p'
+          '.hero-description, .project-copy .project-summary, .project-outcome, .experience-description > li, .contact-section > p'
         )
       ].map((element) => parseFloat(getComputedStyle(element).fontSize)),
       controlHeights: [...document.querySelectorAll('a, button, select')]

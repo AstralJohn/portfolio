@@ -425,28 +425,46 @@ const experience = [
     company: 'The Institutes',
     role: 'Full Stack React Developer',
     dates: 'Feb 2022–Nov 2026',
-    description:
-      'Launched state-specific prelicensing products and shipped Algolia search with filters, pagination, and a no-results state on the production Drupal site. Led the Omni migration, built its form framework, and contributed to accessibility compliance for educational products.'
+    highlights: [
+      'Led the design and development of Omni, a React, Node.js/Express and PostgreSQL platform that replaced Oracle-based workflows for billing, course access and customer outreach.',
+      'Migrated functionality from a legacy Java/Spring Boot API to a Node.js/Express REST API.',
+      'Built an internal publishing workflow for state-specific course packages and a responsive React and TypeScript storefront where learners could browse them.',
+      'Implemented AWS Lambda functions and integrated them into backend workflows.',
+      'Supported secure access to sensitive data for authorized users and assisted with SOC 2 security audit preparation.',
+      'Built and tested React interfaces using MUI, React Query, Storybook and Playwright.',
+      'Designed and built a reusable full-stack JavaScript framework for Omni forms, simplifying form development and supporting developer onboarding.'
+    ]
   },
   {
     company: 'XDA-Developers',
     role: 'Lead React Developer',
     dates: 'Nov 2020–Nov 2021',
-    description:
-      'Built a React and GraphQL analytics app that combined ad performance and sponsored-product commissions to help the team compare partner profitability.'
+    highlights: [
+      'Built a React and GraphQL analytics app that combined ad performance and sponsored-product commissions so the team could compare partners.',
+      'Owned end-to-end design and implementation of responsive subdomains, with attention to performance and accessibility.',
+      'Established automated testing patterns with Jest to support stability across data-driven dashboards.',
+      'Partnered with executive stakeholders to translate business goals into technical architecture for analytics tools.'
+    ]
   },
   {
     company: 'Pocketnow',
     role: 'Full Stack Developer',
     dates: 'Jan 2019–Dec 2020',
-    description:
-      'Built reusable UI components and WordPress plugins so business users could update site content. Designed the homepage in Adobe XD.'
+    highlights: [
+      'Built reusable WordPress UI and content tools for business users and automated site deployments with Fabric and Docker.',
+      'Translated Adobe XD designs into responsive, accessible React components for use across devices.',
+      'Integrated secure API endpoints for real-time data fetching and dynamic content on the flagship website homepage.',
+      'Managed Linux server environments and NGINX configurations for consumer-facing websites.'
+    ]
   },
   {
     company: 'Client Projects via Upwork',
     role: 'Freelance Developer',
     dates: 'Nov 2017–Jan 2019',
-    description: 'Designed, built, and maintained websites and applications for clients.'
+    highlights: [
+      'Built and maintained websites for freelance clients.',
+      'Configured Docker environments for WordPress development.'
+    ]
   }
 ]
 
@@ -470,7 +488,11 @@ function Experience() {
             <div>
               <h3>{job.company}</h3>
               <p className="experience-role">{job.role}</p>
-              <p className="experience-description">{job.description}</p>
+              <ul className="experience-description">
+                {job.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
             </div>
           </li>
         ))}
@@ -481,12 +503,12 @@ function Experience() {
 
 function Skills() {
   const skills = [
-    ['Frontend', 'React, TypeScript, JavaScript, Redux, Storybook, HTML, CSS / SCSS'],
-    ['APIs & search', 'REST APIs, GraphQL, Algolia, Node.js, Express'],
-    ['Testing & design', 'Jest, Playwright, Adobe XD'],
-    ['Databases & CMS', 'MySQL, PostgreSQL, Drupal, WordPress, Twig, Composer, Drush'],
-    ['Backend & delivery', 'Python, PHP, Git, CI/CD, Docker, Linux'],
-    ['Cloud integration', 'AWS (frontend integration)']
+    ['Frontend', 'React, TypeScript, JavaScript, Redux, Vite, MUI, React Query, HTML, CSS / SCSS'],
+    ['Backend', 'Java, Spring Boot, Node.js, Express, NestJS, Python, PHP'],
+    ['APIs, data & search', 'REST APIs, PostgreSQL, SQL, Prisma, GraphQL, MySQL, Algolia'],
+    ['Cloud & delivery', 'AWS Lambda, Docker, Git, CI/CD, Linux'],
+    ['Testing & design', 'Playwright, Storybook, Jest, Adobe XD'],
+    ['CMS', 'Drupal, WordPress, Twig, Composer, Drush']
   ]
   return (
     <section id="about" className="content-section container" aria-labelledby="skills-heading">
@@ -590,12 +612,13 @@ export default function App() {
           <div className="hero-main">
             <div className="hero-identity">
               <h1 id="name-heading">John Dinh</h1>
-              <p className="hero-role">Frontend Engineer</p>
+              <p className="hero-role">Full-stack Software Engineer</p>
             </div>
             <p className="hero-description">
-              I build React and TypeScript interfaces for customer-facing products and internal
-              tools. My work includes state-specific education products, search, analytics, and
-              reusable components backed by APIs.
+              I have nine years of experience building production applications. I’ve worked with
+              React, TypeScript, Node.js, PostgreSQL, and AWS on cross-functional remote teams. I’ve
+              maintained Spring Boot and migrated functionality from a legacy Java/Spring Boot API
+              to a Node.js/Express REST API.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={resume} download="John-Dinh-Resume.pdf">
